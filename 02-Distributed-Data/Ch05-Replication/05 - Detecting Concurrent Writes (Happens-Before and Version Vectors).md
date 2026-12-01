@@ -85,6 +85,11 @@ Tóm lại, với bất kỳ cặp thao tác $A, B$ nào, luôn có đúng 3 kh�
 4. **Bước 4 (`+ ham`):** Client 2 đã nhận cả `[milk]` và `[eggs]` ở bước 2, nên nó tự gộp lại và thêm giăm bông: gửi `value: [eggs, milk, ham]` kèm **`version: 2`**. Server biết `version 2` ghi đè `[eggs]` (và `[milk]` trước đó) nhưng đồng thời với `version 3` (`[milk, flour]`), nên giữ lại `[milk, flour]` (v3) và `[eggs, milk, ham]` (v4).
 5. **Bước 5 (`+ bacon`):** Client 1 nhận được `[milk, flour]` và `[eggs]` ở bước 3, gộp lại thêm thịt xông khói: gửi `value: [milk, flour, eggs, bacon]` kèm **`version: 3`**. Server ghi đè `[milk, flour]`, gán `version: 5`, và vẫn giữ `[eggs, milk, ham]` (v4) vì nó đồng thời với v3.
 
+
+```
+Ta thấy trong Đồ thị rằng client nhận và giữ toàn bộ các phiên bản xung đột (sibling versions) mà replica trả về khi đọc, rồi gộp chúng lại ở lượt ghi tiếp theo.)
+```
+
 Đồ thị quan hệ nhân quả (*happens-before*) của 5 thao tác trên được biểu diễn trực quan ở Figure 5-14:
 
 ![[fig-5-14.png]]
