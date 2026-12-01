@@ -69,10 +69,3 @@ Tuy nhiên, **luôn có giới hạn** cho mức độ tin cậy tăng thêm nà
 - **TCP** che giấu được mất gói, trùng gói và đảo thứ tự, nhưng **không thể xóa bỏ độ trễ mạng** (*network delays*).
 
 Dù tầng trên không hoàn hảo tuyệt đối, nó vẫn vô cùng hữu ích vì đã gánh bớt các lỗi cấp thấp lắt nhắt, giúp các lỗi còn lại dễ suy luận và xử lý hơn ở tầng ứng dụng (liên hệ nguyên lý *End-to-End Argument*).
-
----
-
-## 4. Liên kết mở rộng
-- Tiếp theo: [[02 - Unreliable Networks]] — Tại sao mạng bất đồng bộ không bao giờ đảm bảo thời gian phản hồi.
-- Tổng quan chương: [[Ch08 - The Trouble with Distributed Systems]]
-- Mục lục chính: [[DDIA - Master Index]]

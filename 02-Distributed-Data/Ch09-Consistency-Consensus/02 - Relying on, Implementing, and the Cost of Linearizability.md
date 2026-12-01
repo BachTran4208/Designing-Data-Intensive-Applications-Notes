@@ -116,9 +116,3 @@ Xét kiến trúc multi-datacenter trong **Figure 9-7**:
 Điều ít người nhận ra là **ngay cả RAM trên CPU đa nhân hiện đại cũng không linearizable**: mỗi nhân CPU có bộ nhớ đệm (cache) và *store buffer* riêng; thao tác ghi vào cache được đẩy xuống RAM chính một cách bất đồng bộ (trừ khi dùng lệnh *memory barrier / fence*). Lý do CPU từ bỏ linearizability hoàn toàn không phải vì định lý CAP hay lỗi mạng, mà vì **hiệu năng (performance)**.
 
 Tương tự trong hệ thống phân tán: **Linearizability luôn chậm**, không chỉ lúc đứt mạng. Định lý của **Attiya và Welch** chứng minh rằng để đảm bảo linearizability, **thời gian phản hồi của lệnh đọc/ghi tối thiểu phải tỷ lệ thuận với độ bất định của độ trễ mạng** (*uncertainty of delays in the network*). Trên các mạng máy tính thực tế có độ trễ dao động mạnh ([[Ch08 - The Trouble with Distributed Systems]]), thuật toán linearizable bắt buộc phải chậm; **không tồn tại thuật toán nào nhanh hơn**.
-
----
-
-## 4. Liên kết mở rộng
-- Tiếp theo: [[03 - Ordering Guarantees, Causality, and Lamport Timestamps]] — Mô hình nhất quán nhân quả (*Causal Consistency*) như điểm cân bằng vàng không bị định lý CAP trói buộc.
-- Liên quan: [[01 - Linearizability (Tính tuyến tính hóa)]], [[04 - Leaderless Replication (Dynamo-Style)]], [[Ch08 - The Trouble with Distributed Systems]].

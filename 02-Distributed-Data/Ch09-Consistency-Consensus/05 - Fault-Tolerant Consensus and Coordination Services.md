@@ -86,9 +86,3 @@ Các hệ thống lớn như **HBase, Hadoop YARN, OpenStack Nova, Apache Kafka*
 - **"Thuê ngoài" Consensus (Outsourcing):** Một ứng dụng chạy trên hàng nghìn node không thể chạy bỏ phiếu đa số trên cả nghìn node được. Thay vào đó, **ZooKeeper chạy trên cụm cố định 3 hoặc 5 node** để làm trọng tài đồng thuận cho hàng nghìn client bên ngoài.
 - **Service Discovery:** Tìm IP của service trong môi trường cloud VM biến động liên tục. Dù bản thân service discovery không nhất thiết cần consensus (như **DNS** chấp nhận cache hơi cũ để ưu tiên availability), nhưng nếu consensus service đã biết rõ ai là leader thì dùng nó làm service registry (kèm các **read-only caching replicas** không tham gia bỏ phiếu để phục vụ đọc nhanh) là rất hợp lý.
 - **Membership Services:** Kết hợp *failure detector* (timeout) với *consensus* để toàn cụm nhất trí danh sách các node đang được coi là "còn sống" (tránh việc các node có góc nhìn khác nhau về thành viên cụm khi chọn node có ID nhỏ nhất làm leader).
-
----
-
-## 4. Liên kết mở rộng
-- Quay lại MOC: [[Ch09 - Consistency and Consensus]]
-- Liên quan: [[04 - Total Order Broadcast and Distributed Transactions (2PC)]], [[01 - Leaders and Followers (Single-Leader Replication)]], [[Ch08 - The Trouble with Distributed Systems]].

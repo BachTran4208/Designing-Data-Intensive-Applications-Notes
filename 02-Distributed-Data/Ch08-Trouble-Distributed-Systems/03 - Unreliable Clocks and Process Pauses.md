@@ -138,9 +138,3 @@ while (true) {
 - **Mẹo giảm tác động GC không cần RTOS:**
   - *Coi GC pause như planned outage:* Nếu runtime báo trước sắp phải full GC, ứng dụng ngừng nhận request mới vào node đó, xử lý nốt request đang dở, thực hiện GC trong im lặng rồi mới mở lại traffic (một số hệ thống giao dịch tài chính độ trễ thấp dùng cách này để làm mượt p99 latency).
   - *Rolling restart định kỳ:* Chỉ dùng GC cho *short-lived objects* (thu gom rất nhanh) và chủ động chuyển traffic rồi restart từng node trước khi *long-lived objects* tích tụ đủ để kích hoạt full GC.
-
----
-
-## 5. Liên kết mở rộng
-- Tiếp theo: [[04 - Knowledge, Truth, and Lies (System Models and Safety-Liveness)]] — Khi node bị cô lập hoặc ngủ quên, ai định nghĩa "sự thật" và làm sao ngăn node "xác sống" phá hoại dữ liệu?
-- Tổng quan chương: [[Ch08 - The Trouble with Distributed Systems]]

@@ -129,10 +129,3 @@ Hiệu ứng khi lệnh ghi của một transaction làm thay đổi kết quả
 Nếu vấn đề của Phantom là không có dòng nào để gắn khóa, ta có thể **tạo sẵn các dòng nhân tạo để làm điểm gắn khóa**:
 - Ví dụ với đặt phòng họp: tạo sẵn một bảng chứa mọi tổ hợp `(room_id, time_slot 15 phút)` cho 6 tháng tới. Khi muốn đặt phòng, transaction dùng `SELECT ... FOR UPDATE` khóa các dòng tương ứng với phòng và khung giờ đó trước khi kiểm tra và `INSERT` vào bảng `bookings`.
 - **Đánh giá:** Kỹ thuật này làm rò rỉ cơ chế kiểm soát đồng thời vào mô hình dữ liệu ứng dụng, rất xấu và dễ sai sót — chỉ nên dùng làm **phương án cuối cùng**; giải pháp đúng đắn nhất là sử dụng **Serializable Isolation** ([[04 - Serializability (Actual Serial Execution and Two-Phase Locking)]] và [[05 - Serializable Snapshot Isolation (SSI)]]).
-
----
-
-## 3. Liên kết & Ôn tập
-- Trước đó: [[02 - Weak Isolation Levels (Read Committed and Snapshot Isolation)]]
-- Tiếp theo: [[04 - Serializability (Actual Serial Execution and Two-Phase Locking)]]
-- Quay lại Mục lục: [[Ch07 - Transactions]] | [[DDIA - Master Index]]

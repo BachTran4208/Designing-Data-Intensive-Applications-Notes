@@ -146,10 +146,3 @@ Chuẩn SQL (1975, dựa trên System R) ra đời *trước khi* Snapshot Isola
 
 > [!warning] Cảnh báo thực chiến
 > Trên thực tế, **"nobody really knows what repeatable read means"** — bạn bắt buộc phải kiểm tra tài liệu nội bộ của đúng hệ quản trị CSDL mình đang dùng thay vì tin vào tên gọi chuẩn SQL.
-
----
-
-## 4. Liên kết & Ôn tập
-- Trước đó: [[01 - The Meaning of ACID and Single-Object vs Multi-Object Operations]]
-- Tiếp theo: [[03 - Preventing Lost Updates, Write Skew, and Phantoms]]
-- Quay lại Mục lục: [[Ch07 - Transactions]] | [[DDIA - Master Index]]

@@ -127,9 +127,3 @@ Các thuộc tính này chia làm 2 loại với bản chất toán học khác 
 Mô hình hệ thống luôn là sự đơn giản hóa thực tế. Ví dụ, mô hình *crash-recovery* giả định đĩa cứng không bao giờ mất dữ liệu — nhưng thực tế ổ đĩa có thể hỏng bit, bị xóa nhầm, hoặc lỗi firmware khiến server reboot xong không nhận diện được ổ cứng (làm node quorum bị **"mất trí nhớ" — amnesia**, phá vỡ điều kiện quorum!).
 
 Khi tình huống "bất khả thi" theo giả thuyết xảy ra ngoài đời thực, phần mềm đôi khi chỉ còn cách in ra `printf("Sucks to be you"); exit(666);` và nhờ kỹ sư vận hành dọn dẹp. Tuy nhiên, phân tích lý thuyết trên *system model* vẫn vô giá vì nó giúp phát hiện sớm các lỗ hổng tinh vi trong thuật toán trước khi chúng bộc lộ ở môi trường production — nơi lý thuyết và kiểm thử thực nghiệm luôn phải song hành.
-
----
-
-## 5. Liên kết mở rộng
-- Tiếp theo: [[Ch09 - Consistency and Consensus]] — Các thuật toán giải quyết bài toán đồng thuận trong mô hình hệ thống khắc nghiệt này.
-- Tổng quan chương: [[Ch08 - The Trouble with Distributed Systems]]

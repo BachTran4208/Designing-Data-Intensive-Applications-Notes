@@ -60,4 +60,7 @@ Chương này cũng lý giải rằng sự kém tin cậy của mạng, đồng 
 
 Cuối cùng, khác với **siêu máy tính (supercomputers)** vốn giả định phần cứng tin cậy nên hễ có một thành phần hỏng là phải dừng và khởi động lại toàn bộ, hệ thống phân tán có thể chạy mãi mãi không gián đoạn ở cấp độ dịch vụ vì mọi lỗi và bảo trì đều xử lý ở cấp độ từng node — ít nhất là về mặt lý thuyết (*trong thực tế, nếu một thay đổi cấu hình lỗi bị đẩy ra toàn bộ các node cùng lúc, nó vẫn có thể đánh gục cả hệ thống phân tán*).
 
-*(Chương 8 đã bày ra một bức tranh khá ảm đạm toàn vấn đề. Trong [[Ch09 - Consistency and Consensus]], chúng ta sẽ chuyển sang các **giải pháp** và thuật toán được thiết kế để đối phó với mọi rắc rối này).*
+> [!tip] Lời khuyên thực tiễn (Practical Takeaway)
+> Đừng bao giờ thiết kế hệ thống phân tán dựa trên giả định lạc quan rằng mạng ổn định, đồng hồ khớp nhau hay tiến trình không bao giờ dừng. Hãy giữ hệ thống trên một máy đơn lẻ nếu chưa thực sự cần phân tán; khi bắt buộc phải phân tán, hãy dùng *monotonic clock* để đo timeout, không dùng *time-of-day clock* để phân xử thứ tự sự kiện, bảo vệ tài nguyên dùng chung bằng **fencing tokens** ở phía server, và đưa các kịch bản *partial failure* (rớt mạng, pause, node lê lết) vào kiểm thử định kỳ.
+
+*(Chương 8 đã bày ra toàn bộ những rắc rối khắc nghiệt của hệ thống phân tán; trong [[Ch09 - Consistency and Consensus]], chúng ta sẽ chuyển sang các thuật toán và cam kết nhất quán được thiết kế để giải quyết chúng).*

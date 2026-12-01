@@ -113,9 +113,3 @@ Cần phân biệt rõ 2 loại transaction phân tán:
 > - **Giữ lock khi in-doubt:** Một transaction đang `in doubt` phải giữ nguyên mọi row-level exclusive locks (và shared locks nếu dùng 2PL) cho tới khi Coordinator sống lại (20 phút hoặc mãi mãi nếu log Coordinator bị hỏng — gọi là **orphaned in-doubt transactions**). Khởi động lại DB cũng không giải phóng được các lock này! Quản trị viên buộc phải can thiệp thủ công bằng **heuristic decisions** (nói giảm nói tránh cho việc *phá vỡ atomicity*).
 > - **Coordinator trở thành Single Point of Failure & phá vỡ tính Stateless:** Trong XA, Coordinator thường là thư viện nhúng thẳng vào application server và ghi log ra đĩa cục bộ. Application server mất tính *stateless*, không thể tự do thêm/xóa node.
 > - **Lowest common denominator & khuếch đại lỗi:** XA không phát hiện được deadlock xuyên hệ thống, không chạy được với SSI, và vì 2PC đòi hỏi **100% participants** phải phản hồi mới commit được, chỉ cần 1 thành phần lỗi là cả transaction sập theo (**amplifying failures**).
-
----
-
-## 5. Liên kết mở rộng
-- Tiếp theo: [[05 - Fault-Tolerant Consensus and Coordination Services]] — Các thuật toán đồng thuận chịu lỗi thực thụ (Paxos, Raft, Zab, VSR) và vai trò của ZooKeeper / etcd.
-- Liên quan: [[03 - Ordering Guarantees, Causality, and Lamport Timestamps]], [[Ch07 - Transactions]], [[Ch11 - Stream Processing]].

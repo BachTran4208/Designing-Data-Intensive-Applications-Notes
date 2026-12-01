@@ -125,10 +125,4 @@ Các nỗ lực lai ghép như **ATM (Asynchronous Transfer Mode)** (từng cạ
 > - **Phân chia tài nguyên tĩnh (Static partitioning):** Nếu chỉ có 1 người gọi và 9,999 khe còn lại bỏ trống, bạn vẫn chỉ nhận đúng băng thông của 1 khe. Tốn kém vì hiệu suất sử dụng thấp (*lower utilization*), nhưng **đảm bảo độ trễ**.
 > - **Phân chia tài nguyên động (Dynamic partitioning):** Internet chia sẻ băng thông động, các máy chen nhau đẩy gói tin lên dây và switch quyết định phát gói nào từng khoảnh khắc. CPU chia sẻ động giữa các thread/VM cũng tương tự. Cách này gây ra hàng đợi và độ trễ biến thiên, nhưng **tối đa hóa hiệu suất sử dụng phần cứng**, giúp mỗi byte truyền đi rẻ hơn rất nhiều.
 >
-> Hiện tại, các public cloud, multi-tenant datacenter và internet đều không bật QoS chặt chẽ; đa số hệ thống phi an toàn sinh mạng chọn **rẻ và kém ổn định** thay vì **đắt đỏ và đảm bảo tuyệt đối**. Vì vậy, phần mềm buộc phải giả định rằng nghẽn mạng, hàng đợi và độ trễ không giới hạn luôn có thể xảy ra.
-
----
-
-## 6. Liên kết mở rộng
-- Tiếp theo: [[03 - Unreliable Clocks and Process Pauses]] — Khi thời gian trên từng máy cũng không đáng tin và tiến trình có thể "ngủ quên" bất cứ lúc nào.
-- Tổng quan chương: [[Ch08 - The Trouble with Distributed Systems]]
+> Hiện tại, các public cloud, multi-tenant datacenter và internet đều không bật QoS chặt chẽ; đa số hệ thống phi an toàn sinh mạng chọn **rẻ và kém ổn định** thay vì **đắt và đảm bảo tuyệt đối**. Vì vậy, phần mềm buộc phải giả định rằng nghẽn mạng, hàng đợi và độ trễ không giới hạn luôn có thể xảy ra.

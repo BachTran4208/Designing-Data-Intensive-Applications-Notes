@@ -66,4 +66,9 @@ Bản thân secondary index cũng bắt buộc phải được phân mảnh ([[0
 ### 3. Định tuyến yêu cầu & Giới hạn độc lập của Partition
 Cuối cùng, chúng ta đã xem xét các kỹ thuật định tuyến truy vấn tới đúng partition ([[04 - Request Routing and Parallel Query Execution]]), từ cân bằng tải nhận biết phân mảnh (*partition-aware load balancing* với ZooKeeper hoặc Gossip) cho tới các bộ máy thực thi truy vấn song song (**MPP**) trong kho dữ liệu phân tích.
 
-Về mặt thiết kế, mỗi partition hoạt động gần như độc lập hoàn toàn — chính sự độc lập đó giúp database phân mảnh mở rộng quy mô ra nhiều máy. Tuy nhiên, **những thao tác cần ghi đồng thời vào nhiều partition** lại rất khó suy luận và xử lý: ví dụ, chuyện gì xảy ra nếu lệnh ghi vào partition này thành công nhưng partition kia lại thất bại? Chúng ta sẽ giải quyết câu hỏi hóc búa đó trong các chương tiếp theo ([[Ch07 - Transactions]] và [[Ch09 - Consistency and Consensus]]).
+Về mặt thiết kế, mỗi partition hoạt động gần như độc lập hoàn toàn — chính sự độc lập đó giúp database phân mảnh mở rộng quy mô ra nhiều máy. Tuy nhiên, **những thao tác cần ghi đồng thời vào nhiều partition** lại rất khó suy luận và xử lý: ví dụ, chuyện gì xảy ra nếu lệnh ghi vào partition này thành công nhưng partition kia lại thất bại?
+
+> [!tip] Lời khuyên thực tiễn (Practical Takeaway)
+> Hãy chọn **partition key** sao cho phần lớn truy vấn nghiệp vụ chỉ chạm tới **một partition duy nhất**, tránh lạm dụng *scatter/gather* trên secondary index và luôn dự phòng cơ chế tách khóa (*salting*) cho các *hot key* cực đoan. Khi vận hành, ưu tiên **human-in-the-loop rebalancing** để tránh kích hoạt *cascading failure* lúc cụm đang quá tải.
+
+*(Trong [[Ch07 - Transactions]], chúng ta sẽ giải quyết bài toán đảm bảo tính toàn vẹn và cô lập khi một thao tác phải đọc và ghi đồng thời trên nhiều bản ghi hoặc nhiều partition).*

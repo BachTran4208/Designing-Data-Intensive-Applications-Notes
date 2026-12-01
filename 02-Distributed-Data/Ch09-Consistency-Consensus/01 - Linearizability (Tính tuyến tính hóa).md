@@ -117,9 +117,3 @@ Ta bổ sung thêm thao tác thứ ba:
 - **Strict Serializability (hay Strong-1SR / Strong One-Copy Serializability):** Hệ thống đạt được **cả** Serializability lẫn Linearizability.
   - Các cài đặt dựa trên **Two-Phase Locking (2PL)** hoặc **Actual Serial Execution** thường có tính linearizable.
   - Ngược lại, **Serializable Snapshot Isolation (SSI)** **không linearizable**: theo thiết kế, SSI đọc từ một *consistent snapshot* để tránh lock contention giữa reader và writer, mà bản chất của snapshot là *không bao gồm* các lệnh ghi mới hơn thời điểm chụp snapshot.
-
----
-
-## 4. Liên kết mở rộng
-- Tiếp theo: [[02 - Relying on, Implementing, and the Cost of Linearizability]] — Khi nào ứng dụng thực sự cần linearizability, cách cài đặt trên các mô hình replication, và cái giá phải trả (định lý CAP & độ trễ mạng).
-- Liên quan: [[Ch07 - Transactions]], [[02 - Problems with Replication Lag]], [[DDIA - Master Index]].

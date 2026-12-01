@@ -89,9 +89,3 @@ Vì database không thể biết code ứng dụng dùng kết quả câu `SELEC
 - **So với Two-Phase Locking (2PL):** Ưu thế vượt trội của SSI là **không bao giờ block** giữa luồng đọc và luồng ghi. Độ trễ truy vấn ổn định, dễ dự đoán hơn hẳn; các truy vấn chỉ đọc chạy hoàn toàn không cần khóa (*lock-free*).
 - **So với Actual Serial Execution:** SSI **không bị bó hẹp trong 1 nhân CPU**. Ví dụ **FoundationDB** phân tán bộ phát hiện xung đột tuần tự hóa ra nhiều máy, cho phép transaction đọc/ghi xuyên suốt nhiều partition với thông lượng cực cao.
 - **Điều kiện vận hành tối ưu:** Tỉ lệ abort ảnh hưởng trực tiếp tới hiệu năng SSI, nên các transaction *read-write* cần giữ **khá ngắn** (trong khi các transaction *read-only* chạy dài vẫn hoàn toàn ổn). Dù vậy, SSI ít nhạy cảm với transaction chậm hơn hẳn 2PL hay Serial Execution.
-
----
-
-## 4. Liên kết & Ôn tập
-- Trước đó: [[04 - Serializability (Actual Serial Execution and Two-Phase Locking)]]
-- Quay lại Mục lục: [[Ch07 - Transactions]] | [[DDIA - Master Index]]

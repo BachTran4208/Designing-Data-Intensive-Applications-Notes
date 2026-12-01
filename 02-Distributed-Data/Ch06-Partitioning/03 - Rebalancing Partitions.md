@@ -27,17 +27,17 @@ related:
 
 ---
 
-## 1. Bối cảnh & 3 Yêu cầu tối thiểu của Rebalancing
+## 1. Lý do & 3 Yêu cầu tối thiểu của Rebalancing
 
-Trong quá trình vận hành, có 3 lý do chính buộc ta phải dịch chuyển tải giữa các node:
+Ba lý do buộc phải dịch chuyển dữ liệu và tải truy vấn (**rebalancing**) giữa các node:
 1. **Thông lượng truy vấn tăng:** Cần thêm CPU để gánh tải.
-2. **Kích thước dữ liệu tăng:** Cần thêm ổ đĩa (disk) và RAM để lưu trữ.
-3. **Một máy bị sập:** Các máy khác phải gánh thay trách nhiệm của máy bị hỏng.
+2. **Kích thước dữ liệu tăng:** Cần thêm disk và RAM để lưu trữ.
+3. **Một máy bị sập:** Các máy khác phải tiếp quản trách nhiệm của máy hỏng.
 
-Quá trình **rebalancing** dù áp dụng cho chiến lược phân mảnh nào cũng phải đáp ứng **3 yêu cầu tối thiểu**:
-- **Công bằng (Fairness):** Sau khi rebalance, tải (dung lượng lưu trữ, số lượng read/write) phải được chia đều giữa các node.
-- **Không gián đoạn (Zero downtime):** Trong suốt quá trình rebalance, database vẫn phải tiếp tục phục vụ các yêu cầu đọc và ghi bình thường.
-- **Di chuyển tối thiểu (Minimal movement):** Không di chuyển nhiều dữ liệu hơn mức cần thiết, để quá trình rebalance diễn ra nhanh và giảm tối đa tải mạng lẫn disk I/O.
+Ba yêu cầu tối thiểu của mọi chiến lược rebalancing:
+- **Công bằng (Fairness):** Sau rebalance, tải (dung lượng lưu trữ, read/write) phải được chia đều giữa các node.
+- **Không gián đoạn (Zero downtime):** Database phải tiếp tục phục vụ đọc/ghi bình thường trong suốt quá trình rebalance.
+- **Di chuyển tối thiểu (Minimal movement):** Không di chuyển nhiều dữ liệu hơn mức cần thiết, nhằm tăng tốc rebalance và giảm tải mạng lẫn disk I/O.
 
 ---
 
@@ -111,9 +111,3 @@ Một câu hỏi vận hành quan trọng là hệ thống nên rebalance **tự
 > 2. Các node khác tưởng nhầm node đó đã chết $\rightarrow$ kích hoạt **tự động rebalance** để chuyển tải của nó sang các node khác.
 > 3. Việc di chuyển dữ liệu khổng lồ ngay lúc hệ thống đang căng thẳng lại **chất thêm tải lên node đang yếu, các node khác và mạng** $\rightarrow$ làm mọi thứ tệ hơn và có thể kích hoạt **hiệu ứng sụp đổ dây chuyền (cascading failure)**.
 > Vì lý do đó, giữ **con người trong vòng kiểm soát (human in the loop)** tuy chậm hơn một chút nhưng giúp ngăn chặn những thảm họa vận hành bất ngờ.
-
----
-
-## 5. Liên kết mở rộng
-- Trước đó: [[02 - Partitioning and Secondary Indexes]]
-- Tiếp theo: [[04 - Request Routing and Parallel Query Execution]] — Sau khi rebalance xong, làm sao client biết kết nối tới node nào?

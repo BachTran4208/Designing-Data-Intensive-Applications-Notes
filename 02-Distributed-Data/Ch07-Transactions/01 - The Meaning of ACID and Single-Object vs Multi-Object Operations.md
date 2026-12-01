@@ -150,9 +150,3 @@ Triết lý của **ACID database** là: *nếu có nguy cơ vi phạm Atomicity
 3. **Lỗi tạm thời vs. Lỗi vĩnh viễn:** Chỉ nên retry với lỗi tạm thời (*deadlock*, *isolation violation*, đứt mạng thoáng qua, failover); retry sau lỗi vĩnh viễn (vi phạm ràng buộc `NOT NULL`, `UNIQUE`...) là vô ích.
 4. **Tác dụng phụ bên ngoài database (*Side effects*):** Nếu transaction có gửi email hay gọi API bên thứ ba, các hành động này không tự rollback khi database abort và có thể bị gửi lặp khi retry (giải pháp đồng bộ nhiều hệ thống khác nhau là **Two-Phase Commit (2PC)** ở [[Ch09 - Consistency and Consensus]]).
 5. **Client sập giữa lúc đang retry:** Dữ liệu mà client đang giữ để thử lại sẽ bị mất vĩnh viễn.
-
----
-
-## 5. Liên kết & Ôn tập
-- Tiếp theo: [[02 - Weak Isolation Levels (Read Committed and Snapshot Isolation)]]
-- Quay lại Mục lục: [[Ch07 - Transactions]] | [[DDIA - Master Index]]

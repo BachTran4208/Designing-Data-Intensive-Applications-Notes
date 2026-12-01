@@ -70,4 +70,7 @@ Dù một hệ thống single-leader có thể cung cấp linearizability mà kh
 
 Ngược lại, không phải hệ thống nào cũng cần consensus toàn cục: các hệ thống **multi-leader** và **leaderless** thường không dùng global consensus — xung đột phát sinh là hệ quả tất yếu, và đôi khi ta chỉ cần chấp nhận sống thiếu linearizability và làm việc với lịch sử dữ liệu rẽ nhánh/gộp nhánh.
 
-*(Chương 9 khép lại **Part II: Distributed Data** — bao gồm Replication [Ch05], Partitioning [Ch06], Transactions [Ch07], Sự cố phân tán [Ch08], và Nhất quán & Đồng thuận [Ch09]. Từ [[Ch10 - Batch Processing]] trở đi, ta bước sang **Part III: Derived Data** để xây dựng các hệ thống thực tế kết hợp nhiều khối dữ liệu khác nhau).*
+> [!tip] Lời khuyên thực tiễn (Practical Takeaway)
+> Đừng tự viết thuật toán đồng thuận hoặc distributed lock từ đầu: nếu bài toán thực sự cần linearizability, uniqueness constraint, hay leader election chịu lỗi, hãy "thuê ngoài" cho **ZooKeeper / etcd** (hoặc dùng single-leader DB với cấu hình failover chuẩn); còn nếu ưu tiên độ trễ thấp và khả dụng khi đứt mạng, hãy chọn **causal consistency** hoặc các mô hình yếu hơn thay vì trả giá đắt cho linearizability ở mọi nơi.
+
+*(Chương 9 khép lại **Part II: Distributed Data** — từ Replication [Ch05], Partitioning [Ch06], Transactions [Ch07], Sự cố phân tán [Ch08] đến Nhất quán & Đồng thuận [Ch09]. Trong [[Ch10 - Batch Processing]] ở **Part III: Derived Data**, ta sẽ chuyển sang cách kết hợp nhiều hệ thống lưu trữ rời rạc để xây dựng các ứng dụng dữ liệu quy mô lớn).*

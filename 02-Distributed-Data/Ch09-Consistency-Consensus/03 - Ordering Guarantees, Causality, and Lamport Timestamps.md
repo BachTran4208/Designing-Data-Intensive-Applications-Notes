@@ -103,10 +103,4 @@ Dù Lamport timestamps cho ta một thứ tự toàn phần nhất quán với n
 
 Giả sử hai người dùng đồng thời đăng ký cùng một username trên hai node khác nhau. Nếu dùng Lamport timestamp, sau khi thu thập đủ mọi thao tác trong hệ thống ta dễ dàng chọn người có timestamp nhỏ hơn làm người thắng. **Nhưng ngay tại thời điểm nhận request**, node hiện tại phải trả lời ngay lập tức cho người dùng là thành công hay thất bại — nó **không hề biết** liệu ở một node khác có ai đó đang đồng thời đăng ký đúng username đó với một timestamp nhỏ hơn hay không!
 
-Để chắc chắn không có node nào khác chen vào trước mình trong thứ tự toàn phần, node hiện tại phải đi hỏi tất cả các node khác — và nếu một node chết hoặc mất mạng, cả hệ thống sẽ tê liệt. Nói cách khác: **biết thứ tự toàn phần thôi là chưa đủ; ta cần biết khi nào thứ tự đó đã được chốt (finalized)**. Đó chính là bài toán của **Total Order Broadcast** ở note tiếp theo.
-
----
-
-## 5. Liên kết mở rộng
-- Tiếp theo: [[04 - Total Order Broadcast and Distributed Transactions (2PC)]] — Cách chốt thứ tự toàn phần (*Total Order Broadcast*), sự tương đương với *Linearizable Storage* và *Consensus*, cùng giao thức *Two-Phase Commit (2PC)*.
-- Liên quan: [[01 - Linearizability (Tính tuyến tính hóa)]], [[05 - Detecting Concurrent Writes (Happens-Before and Version Vectors)]].
+Để chắc chắn không có node nào khác chen vào trước mình trong thứ tự toàn phần, node hiện tại phải đi hỏi tất cả các node khác — và nếu một node chết hoặc mất mạng, cả hệ thống sẽ tê liệt. Nói cách khác: **biết thứ tự toàn phần thôi là chưa đủ; ta cần biết khi nào thứ tự đó đã được chốt (finalized)** — đây chính là bài toán mà **Total Order Broadcast** giải quyết.

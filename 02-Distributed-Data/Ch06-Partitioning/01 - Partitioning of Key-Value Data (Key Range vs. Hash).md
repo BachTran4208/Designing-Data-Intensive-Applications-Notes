@@ -30,22 +30,20 @@ related:
 
 ---
 
-## 1. Bối cảnh: Tại sao cần Partitioning & Kết hợp với Replication
+## 1. Tại sao cần Partitioning & Kết hợp với Replication
 
-Trong [[Ch05 - Replication]], ta đã tìm hiểu **replication** — việc lưu nhiều bản sao giống nhau của cùng một dữ liệu trên nhiều node khác nhau. Tuy nhiên, nếu tập dữ liệu khổng lồ hoặc lưu lượng ghi/đọc quá cao vượt ngưỡng một máy đơn, chỉ dùng replication là chưa đủ: ta bắt buộc phải chia nhỏ dữ liệu thành các phân mảnh (**partitions**).
+Khi tập dữ liệu quá lớn hoặc thông lượng đọc/ghi vượt ngưỡng một máy đơn lẻ, [[Ch05 - Replication]] (sao chép cùng một dữ liệu lên nhiều node) không còn đủ — ta phải chia nhỏ dữ liệu thành các **partitions**.
 
 > [!note] Thuật ngữ giữa các hệ thống (Terminological Confusion)
-> Khái niệm **partition** trong DDIA được gọi bằng nhiều tên khác nhau tùy hệ thống:
 > - **Shard:** MongoDB, Elasticsearch, SolrCloud
 > - **Region:** HBase
 > - **Tablet:** Bigtable
 > - **vnode (virtual node):** Cassandra, Riak
 > - **vBucket:** Couchbase
-> *(Lưu ý: Partitioning dữ liệu hoàn toàn không liên quan đến **network partition / netsplit** — lỗi đứt mạng giữa các node sẽ học ở [[Ch08 - The Trouble with Distributed Systems]]).*
+> *(Partitioning dữ liệu không liên quan đến **network partition / netsplit** — lỗi đứt mạng giữa các node trong [[Ch08 - The Trouble with Distributed Systems]]).*
 
-Thông thường, mỗi bản ghi (record, row hoặc document) thuộc về **chính xác một partition**. Về bản chất, mỗi partition hoạt động như một cơ sở dữ liệu thu nhỏ độc lập. Khi triển khai trên cụm **shared-nothing**, mỗi node chứa một hoặc nhiều partitions, giúp phân tán dung lượng đĩa và tải CPU ra nhiều máy:
-- Các truy vấn chạm tới một partition có thể thực thi độc lập trên node chứa nó, giúp **mở rộng thông lượng tuyến tính** bằng cách thêm node.
-- Các hệ thống tiên phong từ thập niên 1980 như **Teradata** và **Tandem NonStop SQL**, cùng các hệ thống **NoSQL** và kho dữ liệu trên **Hadoop** hiện đại đều dựa trên nền tảng này.
+- **Shared-nothing cluster:** Mỗi bản ghi (record, row, document) thuộc về **chính xác một partition**; mỗi partition hoạt động như một database thu nhỏ độc lập. Mỗi node chứa một hoặc nhiều partitions, giúp phân tán dung lượng đĩa và tải CPU ra nhiều máy.
+- **Mở rộng thông lượng:** Truy vấn chạm tới 1 partition thực thi độc lập trên node chứa nó, giúp thông lượng mở rộng tuyến tính khi thêm node. Công nghệ này bắt nguồn từ **Teradata** và **Tandem NonStop SQL** (thập niên 1980), sau đó phổ biến trong **NoSQL** và kho dữ liệu **Hadoop**.
 
 ### Kết hợp Partitioning và Replication
 Trong thực tế, **partitioning** luôn đi kèm với **replication** để đảm bảo khả năng chịu lỗi (*fault tolerance*): mỗi bản ghi chỉ thuộc một partition, nhưng mỗi partition lại được sao chép lên nhiều node khác nhau. Nếu dùng mô hình **Single-Leader Replication** ([[01 - Leaders and Followers (Single-Leader Replication)]]), kiến trúc kết hợp sẽ có dạng như **Figure 6-1**:
@@ -143,9 +141,3 @@ Hiện nay, hầu hết hệ thống lưu trữ dữ liệu **chưa tự động
 2. **Đánh đổi (Trade-offs):**
    - **Chi phí đọc tăng gấp 100 lần:** Khi cần đọc dữ liệu của khóa nóng đó, ứng dụng phải đọc từ **cả 100 khóa con** rồi tự gộp kết quả lại.
    - **Chi phí quản lý (Bookkeeping):** Chỉ nên áp dụng kỹ thuật tách khóa cho số ít khóa cực nóng; nếu áp dụng đại trà cho hàng triệu khóa bình thường sẽ gây lãng phí khổng lồ. Do đó, ứng dụng phải tự theo dõi danh sách các khóa nào đang được tách.
-
----
-
-## 6. Liên kết mở rộng
-- Tiếp theo: [[02 - Partitioning and Secondary Indexes]] — Bài toán hóc búa khi truy vấn không qua primary key.
-- Liên quan: [[03 - Rebalancing Partitions]], [[Ch06 - Partitioning]].

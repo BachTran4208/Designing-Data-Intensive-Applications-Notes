@@ -29,11 +29,9 @@ related:
 
 ---
 
-## 1. Bối cảnh: Bài toán Service Discovery trong Database phân mảnh
+## 1. Bài toán Service Discovery trong Database phân mảnh
 
-Sau khi chia nhỏ dữ liệu và thực hiện rebalancing ([[03 - Rebalancing Partitions]]), bảng ánh xạ từ *partition* sang *node* không đứng yên mà thay đổi theo thời gian. Khi client muốn đọc hoặc ghi khóa `"foo"`, thành phần nào sẽ trả lời câu hỏi: *"Khóa này thuộc partition nào, và partition đó đang nằm ở IP và port nào?"*
-
-Đây là một trường hợp cụ thể của bài toán **Service Discovery** trong hệ thống phân tán.
+Khi dữ liệu đã phân mảnh và liên tục đổi vị trí qua *rebalancing* ([[03 - Rebalancing Partitions]]), bảng ánh xạ `partition` $\rightarrow$ `node` luôn biến động. Để đọc hoặc ghi khóa `"foo"`, hệ thống phải giải quyết bài toán **Service Discovery**: xác định đúng địa chỉ IP và port của node đang giữ partition chứa khóa đó.
 
 ---
 
@@ -95,10 +93,3 @@ Phần lớn chương này tập trung vào các truy vấn đọc/ghi đơn gi�
 Tuy nhiên, các hệ thống **Massively Parallel Processing (MPP)** — tức các RDBMS phân tích chuyên dụng cho **Data Warehouse** — hỗ trợ các truy vấn phức tạp hơn nhiều gồm hàng loạt phép `JOIN`, lọc (`filtering`), nhóm (`grouping`), và tổng hợp (`aggregation`).
 - **Bộ tối ưu truy vấn MPP (MPP query optimizer)** sẽ bẻ nhỏ một truy vấn phân tích khổng lồ thành nhiều giai đoạn thực thi (*execution stages*) và các phân mảnh dữ liệu nhỏ, sau đó chạy **song song (parallel)** đồng thời trên nhiều node của cụm.
 - Các truy vấn quét qua phần lớn tập dữ liệu (*full dataset scans*) hưởng lợi cực lớn từ cơ chế thực thi song song này (sẽ phân tích sâu hơn ở [[Ch10 - Batch Processing]]).
-
----
-
-## 5. Liên kết mở rộng
-- Trước đó: [[03 - Rebalancing Partitions]]
-- Tổng kết chương: [[Ch06 - Partitioning]]
-- Chương tiếp theo: [[Ch07 - Transactions]] — Chuyện gì xảy ra khi một thao tác phải ghi đồng thời lên nhiều partition (một bên thành công, một bên thất bại)?

@@ -29,14 +29,13 @@ related:
 
 ---
 
-## 1. Bối cảnh & Bài toán
+## 1. Bài toán Secondary Index trên dữ liệu phân mảnh
 
-Nếu dữ liệu chỉ truy cập qua *primary key*, ta dễ dàng tính ra partition chứa nó. Nhưng thực tế, người dùng luôn cần tìm kiếm theo thuộc tính phụ (**secondary index**): *"tìm mọi hành động của user 123"*, *"tìm mọi bài viết chứa từ hogwash"*, hay *"tìm mọi chiếc xe màu đỏ"*.
+Nếu chỉ truy cập qua *primary key*, ta định tuyến thẳng tới 1 partition. Nhưng thực tế ứng dụng luôn cần lọc theo thuộc tính phụ (**secondary index**): *"tìm mọi hành động của user 123"*, *"tìm bài viết chứa từ hogwash"*, hay *"tìm xe màu đỏ"*.
+- **Phổ biến:** Secondary index là xương sống của RDBMS, phổ biến trong document DB, là lý do tồn tại của search server (**Solr**, **Elasticsearch**), và được một số key-value store như **Riak** bổ sung (trong khi **HBase**, **Voldemort** né tránh vì độ phức tạp).
+- **Cảnh báo tự cài đặt ở ứng dụng:** Nếu database chỉ hỗ trợ key-value và bạn tự viết mapping giá trị $\rightarrow$ document ID trong code ứng dụng, các lỗi **race conditions** và lỗi ghi gián đoạn (*intermittent write failures*) rất dễ làm index lệch pha (*out of sync*) với dữ liệu gốc nếu thiếu giao dịch đa đối tượng ([[Ch07 - Transactions]]).
 
-- Secondary index là xương sống của RDBMS, phổ biến trong document databases, là lý do tồn tại của các search server như **Solr** và **Elasticsearch**, và một số key-value stores như **Riak** cũng bổ sung tính năng này (trong khi **HBase** hay **Voldemort** né tránh vì độ phức tạp cài đặt).
-- **Cảnh báo nếu tự cài đặt ở tầng ứng dụng:** Nếu database chỉ hỗ trợ key-value mà bạn tự viết mapping từ giá trị sang document ID trong code ứng dụng, các lỗi **race conditions** và lỗi ghi gián đoạn (*intermittent write failures*) rất dễ làm index bị lệch pha (*out of sync*) với dữ liệu gốc nếu không có giao dịch đa đối tượng ([[Ch07 - Transactions]]).
-
-Để database tự quản lý secondary index trên dữ liệu đã phân mảnh, có hai hướng tiếp cận chính.
+Có hai kiến trúc chính để phân mảnh secondary index: **Document-Partitioned (Local)** và **Term-Partitioned (Global)**.
 
 ---
 
@@ -94,9 +93,3 @@ Thay vì mỗi partition giữ một mảnh index riêng, ta xây dựng một *
 | **Thao tác Đọc (Read)** | **Đắt** — phải *scatter/gather* toàn cụm, dễ dính *tail latency* | **Nhanh** — chỉ cần hỏi đúng 1 partition |
 | **Tính nhất quán Index** | Dễ đồng bộ tức thì với dữ liệu gốc | Thường cập nhật **bất đồng bộ** (trừ khi dùng distributed transaction) |
 | **Hệ thống tiêu biểu** | MongoDB, Riak, Cassandra, Elasticsearch, SolrCloud, VoltDB | DynamoDB (GSI), Riak Search, Oracle Data Warehouse |
-
----
-
-## 5. Liên kết mở rộng
-- Trước đó: [[01 - Partitioning of Key-Value Data (Key Range vs. Hash)]]
-- Tiếp theo: [[03 - Rebalancing Partitions]] — Chuyện gì xảy ra với các partition khi thêm hoặc bớt máy?
